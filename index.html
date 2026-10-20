@@ -31,7 +31,6 @@
             background-color: var(--bg-color);
             color: var(--text-dark);
             line-height: 1.7;
-            /* خلفية شبكية هندسية تعطي طابعاً علمياً */
             background-image: linear-gradient(rgba(10, 25, 47, 0.05) 1px, transparent 1px),
                               linear-gradient(90deg, rgba(10, 25, 47, 0.05) 1px, transparent 1px);
             background-size: 30px 30px;
@@ -92,7 +91,7 @@
             color: var(--accent);
         }
 
-        /* القسم الرئيسي (Hero) بتأثير الفضاء/المختبر */
+        /* القسم الرئيسي (Hero) */
         .hero {
             background: linear-gradient(135deg, rgba(10, 25, 47, 0.9), rgba(23, 42, 69, 0.9)), 
                         url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=1920&auto=format&fit=crop') center/cover fixed;
@@ -129,7 +128,7 @@
             font-weight: 600;
         }
 
-        /* صندوق المعلومات (Dashboard Style) */
+        /* صندوق المعلومات */
         .info-box {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(0, 229, 255, 0.3);
@@ -290,7 +289,7 @@
             color: var(--text-light);
         }
 
-        /* مسارات المسابقة (شكل الجدول الدوري / أزرار تقنية) */
+        /* مسارات المسابقة */
         .tracks-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -340,7 +339,101 @@
         }
 
         .track-card h3 span {
-            font-size: 2.5rem; /* تكبير الرموز */
+            font-size: 2.5rem;
+        }
+
+        /* قسم المتأهلين للنهائيات */
+        #finalists {
+            background-color: var(--bg-color);
+        }
+
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto 30px;
+            display: flex;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 8px 0 0 8px;
+            border: 2px solid var(--primary);
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-box button {
+            background-color: var(--primary);
+            color: var(--text-light);
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 8px 8px 0;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .ranking-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .rank-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-right: 5px solid var(--primary);
+            transition: 0.3s;
+        }
+
+        .rank-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,229,255,0.2);
+            border-color: var(--accent);
+        }
+
+        .rank-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            background: var(--bg-color);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .rank-info {
+            margin-right: 15px;
+            flex-grow: 1;
+        }
+
+        .rank-info h4 {
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .rank-info p {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .rank-id {
+            background: rgba(0, 229, 255, 0.1);
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            flex-shrink: 0;
         }
 
         /* القواعد واللوائح */
@@ -366,24 +459,6 @@
             border-radius: 50%;
             padding: 10px;
             box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
-
-        /* فضاء التسجيل */
-        #register {
-            background-color: var(--primary);
-            color: var(--text-light);
-        }
-
-        #register .section-title {
-            color: var(--text-light);
-        }
-
-        .form-container {
-            background: var(--card-bg);
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0 15px 50px rgba(0,0,0,0.5);
-            text-align: center;
         }
 
         /* التواصل */
@@ -428,8 +503,9 @@
                 <li><a href="#about">من نحن</a></li>
                 <li><a href="#organizers">الجهات المنظمة</a></li>
                 <li><a href="#tracks">المسارات</a></li>
+                <li><a href="#finalists">المتأهلون</a></li>
                 <li><a href="#rules">القواعد</a></li>
-                <li><a href="#register">التسجيل</a></li>
+                <li><a href="#contact">التواصل</a></li>
             </ul>
         </nav>
     </header>
@@ -450,7 +526,7 @@
             </div>
 
             <div>
-                <a href="#register" class="btn">التسجيل الآن</a>
+                <a href="#finalists" class="btn">قائمة المتأهلين</a>
                 <a href="#tracks" class="btn btn-outline">معاينة المسارات</a>
             </div>
         </div>
@@ -498,40 +574,279 @@
         </div>
     </section>
 
-    <!-- 5. جدول القواعد -->
+    <!-- 5. قسم المشاركون المتأهلون للنهائيات -->
+    <section id="finalists">
+        <h2 class="section-title">المشاركون المتأهلون إلى النهائيات</h2>
+        
+        <!-- حقل البحث -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="ابحث بالاسم، الولاية، أو رقم الـ ID..." onkeyup="filterParticipants()">
+            <button onclick="filterParticipants()">بحث</button>
+        </div>
+
+        <div class="ranking-grid" id="participantsGrid">
+            <!-- #1  -->
+            <div class="rank-card" data-search="شويشرة علي أمير بولقرون قسنطينة 503 1">
+                <div class="rank-number">#1</div>
+                <div class="rank-info">
+                    <h4>شويشرة علي & أمير بولقرون</h4>
+                    <p>📍 قسنطينة</p>
+                </div>
+                <div class="rank-id">ID: 503</div>
+            </div>
+            <!-- #2 -->
+            <div class="rank-card" data-search="نورسين مؤمن جني بلحاسن قالمة 308 2">
+                <div class="rank-number">#2</div>
+                <div class="rank-info">
+                    <h4>نورسين مؤمن & جني بلحاسن</h4>
+                    <p>📍 قالمة</p>
+                </div>
+                <div class="rank-id">ID: 308</div>
+            </div>
+            <!-- #3 -->
+            <div class="rank-card" data-search="مروة غسيري باتنة 720 3">
+                <div class="rank-number">#3</div>
+                <div class="rank-info">
+                    <h4>مروة غسيري</h4>
+                    <p>📍 باتنة</p>
+                </div>
+                <div class="rank-id">ID: 720</div>
+            </div>
+            <!-- #4 -->
+            <div class="rank-card" data-search="بعيبن أسيم قسنطينة 402 4">
+                <div class="rank-number">#4</div>
+                <div class="rank-info">
+                    <h4>بعيبن أسيم</h4>
+                    <p>📍 قسنطينة</p>
+                </div>
+                <div class="rank-id">ID: 402</div>
+            </div>
+            <!-- #5 -->
+            <div class="rank-card" data-search="زنينة محمد جاد الله سطيف 507 5">
+                <div class="rank-number">#5</div>
+                <div class="rank-info">
+                    <h4>زنينة محمد جاد الله</h4>
+                    <p>📍 سطيف</p>
+                </div>
+                <div class="rank-id">ID: 507</div>
+            </div>
+            <!-- #6  -->
+            <div class="rank-card" data-search="شويطر ريم إيناس قسنطينة 403 6">
+                <div class="rank-number">#6</div>
+                <div class="rank-info">
+                    <h4>شويطر ريم إيناس</h4>
+                    <p>📍 قسنطينة</p>
+                </div>
+                <div class="rank-id">ID: 403</div>
+            </div>
+            <!-- #7 -->
+            <div class="rank-card" data-search="ميسون عيساوي باتنة 712 7">
+                <div class="rank-number">#7</div>
+                <div class="rank-info">
+                    <h4>ميسون عيساوي</h4>
+                    <p>📍 باتنة</p>
+                </div>
+                <div class="rank-id">ID: 712</div>
+            </div>
+            <!-- #8 -->
+            <div class="rank-card" data-search="Boulouaar Aridj قسنطينة 601 8">
+                <div class="rank-number">#8</div>
+                <div class="rank-info">
+                    <h4>Boulouaar Aridj</h4>
+                    <p>📍 قسنطينة</p>
+                </div>
+                <div class="rank-id">ID: 601</div>
+            </div>
+            <!-- #9 -->
+            <div class="rank-card" data-search="سمالي ميس رنيم قسنطينة 301 9">
+                <div class="rank-number">#9</div>
+                <div class="rank-info">
+                    <h4>سمالي ميس رنيم</h4>
+                    <p>📍 قسنطينة</p>
+                </div>
+                <div class="rank-id">ID: 301</div>
+            </div>
+            <!-- #10 -->
+            <div class="rank-card" data-search="سعيدي يوسف اسلام باتنة 216 10">
+                <div class="rank-number">#10</div>
+                <div class="rank-info">
+                    <h4>سعيدي يوسف اسلام</h4>
+                    <p>📍 باتنه</p>
+                </div>
+                <div class="rank-id">ID: 216</div>
+            </div>
+            <!-- #11  -->
+            <div class="rank-card" data-search="أيوب بلغريب وائل عيبش قسنطينة 202 11">
+                <div class="rank-number">#11</div>
+                <div class="rank-info">
+                    <h4>أيوب بلغريب & وائل عيبش</h4>
+                    <p>📍 قسنطينة</p>
+                </div>
+                <div class="rank-id">ID: 202</div>
+            </div>
+            <!-- #12 -->
+            <div class="rank-card" data-search="عبد الله بن سعد قسنطينة 203 12">
+                <div class="rank-number">#12</div>
+                <div class="rank-info">
+                    <h4>عبد الله بن سعد</h4>
+                    <p>📍 قسنطينة</p>
+                </div>
+                <div class="rank-id">ID: 203</div>
+            </div>
+            <!-- #13 -->
+            <div class="rank-card" data-search="حمدي محمد علي مخنشة نافع قالمة 719 13">
+                <div class="rank-number">#13</div>
+                <div class="rank-info">
+                    <h4>حمدي محمد علي & مخنشة نافع</h4>
+                    <p>📍 قالمة</p>
+                </div>
+                <div class="rank-id">ID: 719</div>
+            </div>
+            <!-- #14 -->
+            <div class="rank-card" data-search="يحي عاقل باتنة 721 14">
+                <div class="rank-number">#14</div>
+                <div class="rank-info">
+                    <h4>يحي عاقل</h4>
+                    <p>📍 باتنة</p>
+                </div>
+                <div class="rank-id">ID: 721</div>
+            </div>
+            <!-- #15 -->
+            <div class="rank-card" data-search="حرشاوي محمد أنس سطيف 303 15">
+                <div class="rank-number">#15</div>
+                <div class="rank-info">
+                    <h4>حرشاوي محمد أنس</h4>
+                    <p>📍 سطيف</p>
+                </div>
+                <div class="rank-id">ID: 303</div>
+            </div>
+            <!-- #16 -->
+            <div class="rank-card" data-search="Mehdi Hammachi الجزائر 710 16">
+                <div class="rank-number">#16</div>
+                <div class="rank-info">
+                    <h4>Mehdi Hammachi</h4>
+                    <p>📍 الجزائر</p>
+                </div>
+                <div class="rank-id">ID: 710</div>
+            </div>
+            <!-- #17 -->
+            <div class="rank-card" data-search="رزان شهات الجزائر 508 17">
+                <div class="rank-number">#17</div>
+                <div class="rank-info">
+                    <h4>رزان شهات</h4>
+                    <p>📍 الجزائر</p>
+                </div>
+                <div class="rank-id">ID: 508</div>
+            </div>
+            <!-- #18 -->
+            <div class="rank-card" data-search="روابح عبد الرحمان جيجل 219 18">
+                <div class="rank-number">#18</div>
+                <div class="rank-info">
+                    <h4>روابح عبد الرحمان</h4>
+                    <p>📍 جيجل</p>
+                </div>
+                <div class="rank-id">ID: 219</div>
+            </div>
+            <!-- #19 -->
+            <div class="rank-card" data-search="راما عزيزة قلال قسنطينة 204 19">
+                <div class="rank-number">#19</div>
+                <div class="rank-info">
+                    <h4>راما عزيزة قلال</h4>
+                    <p>📍 قسنطينة</p>
+                </div>
+                <div class="rank-id">ID: 204</div>
+            </div>
+            <!-- #20 -->
+            <div class="rank-card" data-search="برحال براء قسنطينة 401 20">
+                <div class="rank-number">#20</div>
+                <div class="rank-info">
+                    <h4>برحال براء</h4>
+                    <p>📍 قسنطينة</p>
+                </div>
+                <div class="rank-id">ID: 401</div>
+            </div>
+            <!-- #21 -->
+            <div class="rank-card" data-search="زواق أمال ميلة 210 21">
+                <div class="rank-number">#21</div>
+                <div class="rank-info">
+                    <h4>زواق أمال</h4>
+                    <p>📍 ميلة</p>
+                </div>
+                <div class="rank-id">ID: 210</div>
+            </div>
+            <!-- #22 -->
+            <div class="rank-card" data-search="Boukaache Younes قسنطينة 701 22">
+                <div class="rank-number">#22</div>
+                <div class="rank-info">
+                    <h4>Boukaache Younes</h4>
+                    <p>📍 قسنطينة</p>
+                </div>
+                <div class="rank-id">ID: 701</div>
+            </div>
+            <!-- #23 -->
+            <div class="rank-card" data-search="فوفو عبد الله سكيكدة 214 23">
+                <div class="rank-number">#23</div>
+                <div class="rank-info">
+                    <h4>فوفو عبد الله</h4>
+                    <p>📍 سكيكدة</p>
+                </div>
+                <div class="rank-id">ID: 214</div>
+            </div>
+            <!-- #24 -->
+            <div class="rank-card" data-search="خدومة أيوب خنشلة 706 24">
+                <div class="rank-number">#24</div>
+                <div class="rank-info">
+                    <h4>خدومة أيوب</h4>
+                    <p>📍 خنشلة</p>
+                </div>
+                <div class="rank-id">ID: 706</div>
+            </div>
+            <!-- #25 -->
+            <div class="rank-card" data-search="يوسف جبلي قسنطينة 702 25">
+                <div class="rank-number">#25</div>
+                <div class="rank-info">
+                    <h4>يوسف جبلي</h4>
+                    <p>📍 قسنطينة</p>
+                </div>
+                <div class="rank-id">ID: 702</div>
+            </div>
+            <!-- #26 -->
+            <div class="rank-card" data-search="مريم إيمان بن أيوب وهران 902 26">
+                <div class="rank-number">#26</div>
+                <div class="rank-info">
+                    <h4>مريم إيمان بن أيوب</h4>
+                    <p>📍 وهران</p>
+                </div>
+                <div class="rank-id">ID: 902</div>
+            </div>
+            <!-- #27 -->
+            <div class="rank-card" data-search="ماني فاطمة برج بوعريريج 715 27">
+                <div class="rank-number">#27</div>
+                <div class="rank-info">
+                    <h4>ماني فاطمة</h4>
+                    <p>📍 برج بوعريريج</p>
+                </div>
+                <div class="rank-id">ID: 715</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. جدول القواعد -->
     <div id="rules" class="rules-section">
         <h2 style="font-size: 2.2rem; margin-bottom: 20px; font-weight: 800;">جدول القواعد واللوائح</h2>
         <p style="font-size: 1.2rem; margin-bottom: 40px; color: #e6f1ff;">
-            يرجى قراءة جميع الشروط والقواعد الخاصة بالمسابقة وطريقة تحضير المشاريع (الملصقات، العروض التقديمية، والفيديوهات) قبل البدء في التسجيل لضمان قبول مشاركتك.
+            يرجى قراءة جميع الشروط والقواعد الخاصة بالمسابقة وطريقة تحضير المشاريع (الملصقات، العروض التقديمية، والفيديوهات) قبل البدء لضمان قبول مشاركتك.
         </p>
         <a href="https://drive.google.com/file/d/1dzlTMoah3MkYCbVEJSswn-O1FIxTv_Nv/view?usp=sharing" download class="btn" style="background-color: var(--accent); color: var(--primary);">
             📥 تحميل ملف القواعد واللوائح
         </a>
     </div>
 
-    <!-- 6. فضاء التسجيل -->
-    <section id="register">
-        <h2 class="section-title">فضاء التسجيل الإلكتروني</h2>
-        <div class="form-container">
-            <h3 style="color: var(--primary); margin-bottom: 20px; font-weight: 700;">استمارة المشاركة الرسمية</h3>
-            <iframe 
-                src="https://forms.gle/aKG5gFQKRdCMsRFa9" 
-                width="100%" 
-                height="800" 
-                frameborder="0" 
-                marginheight="0" 
-                marginwidth="0"
-                style="border-radius: 10px;">
-                جاري تحميل الاستمارة...
-            </iframe>
-        </div>
-    </section>
-
     <!-- 7. التواصل -->
     <section id="contact">
         <h2 class="section-title">التواصل والدعم التقني</h2>
         <div class="contact-info">
-            <p><strong>📍 العنوان:</strong>  دار الشباب احمد سعدي- فيلالي قسنطينة </p>
+            <p><strong>📍 العنوان:</strong> دار الشباب احمد سعدي- فيلالي قسنطينة </p>
             <p><strong>📧 البريد الإلكتروني:</strong> <a href="mailto:sajconstantine@gmail.com" style="color: var(--secondary); text-decoration: none;">sajconstantine@gmail.com</a></p>
             <p><strong>📞 الهاتف / واتساب:</strong> +213 667 57 13 79</p>
             <p><strong>📞 الهاتف / واتساب:</strong> +213 796 44 75 25</p>
@@ -543,7 +858,7 @@
         <p>&copy; 2026 جميع الحقوق محفوظة للمعرض العلمي الوطني الجزائري - نادي بصمة تك</p>
     </footer>
 
-    <!-- التمرير السلس للروابط -->
+    <!-- السكريبتات -->
     <script>
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -558,6 +873,32 @@
                 }
             });
         });
+
+        // دالة بحث مرنة
+        function filterParticipants() {
+            let query = document.getElementById('searchInput').value.trim().toLowerCase();
+            let cards = document.querySelectorAll('.rank-card');
+
+            function normalizeArabic(text) {
+                return text.replace(/[أإآا]/g, 'ا')
+                           .replace(/[ةه]/g, 'ه')
+                           .replace(/[ىي]/g, 'ي');
+            }
+
+            let normalizedQuery = normalizeArabic(query);
+            let queryWords = normalizedQuery.split(/\s+/);
+
+            cards.forEach(card => {
+                let searchData = normalizeArabic(card.getAttribute('data-search').toLowerCase());
+                let matchesAll = queryWords.every(word => searchData.includes(word));
+
+                if (matchesAll || query === "") {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
     </script>
 </body>
 </html>
